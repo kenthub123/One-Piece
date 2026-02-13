@@ -1,0 +1,379 @@
+   /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Smooth scrolling for nav links */
+        }
+
+        body {
+            font-family: 'Pirata One', serif; /* Pirate-themed font for headings; fallback to serif */
+            background-color: #fdf0d5; /* Light parchment-like background */
+            color: #003049; /* Deep sea blue for text */
+            line-height: 1.6;
+            padding-top: 70px; /* Prevent nav overlap on content */
+        }
+
+        /* NAV BAR */
+        nav {
+            background: linear-gradient(90deg, #c1121f, #780000); /* Pirate red gradient */
+            padding: 15px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); /* Shadow for depth */
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        nav ul li {
+            margin: 0 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            transition: color 0.3s ease, transform 0.3s ease; /* Smooth hover */
+        }
+
+        nav ul li a:hover {
+            color: #fcbf49; /* Golden treasure color */
+            transform: scale(1.1); /* Slight zoom for pirate flair */
+        }
+
+        /* Mobile Nav */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+            }
+            nav ul li {
+                margin: 10px 0;
+            }
+            nav ul li a {
+                font-size: 16px;
+            }
+        }
+
+        /* Very Small Screens (e.g., phones) */
+        @media (max-width: 480px) {
+            nav {
+                padding: 10px;
+            }
+            nav ul li a {
+                font-size: 14px;
+            }
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background-image: url("backgorund.jpg"); /* Replace with your One Piece sea-themed image */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 90vh; /* Adjusted for better mobile fit */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated wave effect for sea theme */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(0, 48, 73, 0.1), rgba(252, 191, 73, 0.1));
+            animation: wave 10s infinite linear; /* Subtle wave motion */
+        }
+
+        @keyframes wave {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* DARK OVERLAY WITH PIRATE TOUCH */
+        .hero-overlay {
+            background: rgba(0, 0, 0, 0.6); /* Slightly less opaque for readability */
+            padding: 40px 60px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            position: relative;
+            z-index: 1;
+            border: 5px solid #fcbf49; /* Golden treasure border */
+            box-shadow: 0 0 20px rgba(193, 18, 31, 0.5); /* Red glow for pirate vibe */
+        }
+
+        /* Skull and crossbones icon via CSS */
+        .hero-overlay::before {
+            content: '☠'; /* Skull emoji for pirate icon */
+            font-size: 50px;
+            display: block;
+            margin-bottom: 10px;
+            color: #fcbf49;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            text-shadow: 3px 3px 10px black;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 22px;
+            text-shadow: 2px 2px 8px black;
+        }
+
+        /* Tablet Adjustments */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 50px;
+            }
+            .hero p {
+                font-size: 20px;
+            }
+            .hero-overlay {
+                padding: 30px 40px;
+            }
+        }
+
+        /* Mobile Hero Adjustments */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+            .hero p {
+                font-size: 18px;
+            }
+            .hero-overlay {
+                padding: 20px 30px;
+            }
+        }
+
+        /* Very Small Screens */
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 30px;
+            }
+            .hero p {
+                font-size: 16px;
+            }
+            .hero-overlay {
+                padding: 15px 20px;
+            }
+            .hero-overlay::before {
+                font-size: 30px;
+            }
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 60px 20px; /* Reduced padding for mobile */
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            color: #c1121f; /* Pirate red */
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 36px;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        /* PLOT SECTION - Styled like a pirate logbook */
+        #plot {
+            background: linear-gradient(135deg, #003049, #001122); /* Deep sea gradient */
+            color: white;
+            border: 3px solid #fcbf49; /* Golden border */
+            border-radius: 10px;
+            margin: 20px;
+        }
+
+        #plot p {
+            padding: 15px; /* Reduced for cleaner look */
+            border-radius: 10px;
+            font-size: 18px;
+            line-height: 1.8;
+            text-align: center; /* Centers the text */
+        }
+
+        /* Tablet Plot Adjustments */
+        @media (max-width: 1024px) {
+            #plot p {
+                font-size: 16px;
+                padding: 12px;
+            }
+        }
+
+        /* Mobile Plot Adjustments */
+        @media (max-width: 768px) {
+            #plot {
+                margin: 10px;
+            }
+            #plot p {
+                font-size: 14px;
+                padding: 10px;
+            }
+        }
+
+        /* CHARACTERS GRID */
+        .characters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Desktop: flexible columns */
+            gap: 30px; /* More gap on larger screens */
+            justify-content: center; /* Centers the entire grid */
+            justify-items: center; /* Centers individual items */
+        }
+
+        /* Tablet Grid */
+        @media (max-width: 1024px) {
+            .characters {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* 2-3 columns */
+                gap: 20px;
+            }
+        }
+
+        /* Mobile Grid */
+        @media (max-width: 768px) {
+            .characters {
+                grid-template-columns: 1fr; /* Single column */
+                gap: 15px;
+            }
+        }
+        .plt {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Updated .card for better centering */
+        .card {
+            background: linear-gradient(145deg, white, #f0f0f0);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid #c1121f;
+            display: flex; /* Flexbox for centering */
+            flex-direction: column;
+            align-items: center; /* Centers content vertically and horizontally */
+            min-height: 250px; /* Ensures consistent card height */
+            width: 100%; /* Full width within grid */
+            max-width: 250px; /* Prevents cards from getting too wide */
+        }
+
+        .card:hover {
+            transform: translateY(-10px); /* Lift like treasure */
+            box-shadow: 0 8px 20px rgba(252, 191, 73, 0.5); /* Golden glow */
+        }
+
+        /* Updated .card img for better fitting */
+        .card img {
+            width: auto; /* Allows natural width */
+            max-width: 100%; /* Prevents overflow */
+            min-height: 180px; /* Minimum height for consistency */
+            max-height: 200px; /* Maximum to avoid too much stretching */
+            object-fit: contain; /* Shows full image without cropping */
+            border-radius: 10px;
+            border: 3px solid #fcbf49;
+            background-color: #fdf0d5; /* Light background if image doesn't fill */
+            margin-bottom: 10px; /* Space below image */
+        }
+
+        .card h3 {
+            margin-top: 10px;
+            color: #003049;
+            font-size: 20px;
+        }
+
+        .card p {
+            margin-top: 5px;
+            font-size: 14px;
+            color: #666;
+            font-family: Arial, sans-serif; /* Body font for descriptions */
+        }
+
+        /* Tablet Card Adjustments */
+        @media (max-width: 1024px) {
+            .card {
+                min-height: 220px;
+                max-width: 200px;
+            }
+            .card img {
+                min-height: 150px;
+                max-height: 170px;
+            }
+            .card h3 {
+                font-size: 18px;
+            }
+            .card p {
+                font-size: 12px;
+            }
+        }
+
+        /* Mobile Card Adjustments */
+        @media (max-width: 768px) {
+            .card {
+                min-height: 200px;
+                max-width: 100%;
+            }
+            .card img {
+                min-height: 140px;
+                max-height: 160px;
+            }
+            .card h3 {
+                font-size: 16px;
+            }
+            .card p {
+                font-size: 12px;
+            }
+        }
+
+        /* FOOTER - Pirate compass theme */
+        footer {
+            background: linear-gradient(135deg, #003049, #001122);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '🧭'; /* Compass emoji */
+            font-size: 30px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            font-size: 16px;
+        }
+
+        /* Mobile Footer Adjustments */
+        @media (max-width: 768px) {
+            footer {
+                padding: 15px;
+            }
+            footer p {
+                font-size: 14px;
+            }
+            footer::before {
+                font-size: 25px;
+            }
+        }
